@@ -1,0 +1,47 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+
+}
+html, body {
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    
+}
+#main{
+    width: 100%;
+    height: 100%;
+    padding: 4vw;
+    ;
+}
+#upper{
+    width: 100%;
+    height: auto;
+    line-height: 1.5rem;
+}
+#thin{
+    font-weight: 100;
+}
+
+#spanH {
+    font-size: 22px;
+
+    font-weight: 600;
+}
+.image{
+    width: 100%;
+    height: 40vw;
+    background-color: rgb(9, 9, 9);
+    margin-top: 1vw;
+}
+#a{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#a :hover{
+    background-color: black;
+}

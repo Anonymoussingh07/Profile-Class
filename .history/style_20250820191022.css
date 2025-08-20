@@ -1,0 +1,142 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+
+}
+html, body {
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    
+}
+#main{
+    width: 100%;
+    height: 100%;
+    padding: 4vw;
+    ;
+}
+#upper{
+    width: 100%;
+    height: auto;
+    line-height: 1.5rem;
+}
+#thin{
+    font-weight: 100;
+}
+
+#spanH {
+    font-size: 22px;
+
+    font-weight: 600;
+}
+.image {
+    width: 100%;
+    height: 40vw;
+    background-color: rgb(9, 9, 9);
+    margin-top: 1vw;
+    position: relative;
+    overflow: hidden;
+}
+#a{
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+#imagetop {
+    width: 100%;
+    height: 40vw;
+    background-color: rgba(9, 9, 9, 0.85);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2vw;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(.77,0,.18,1), opacity 0.4s;
+}
+.image:hover #imagetop {
+    opacity: 1;
+    transform: translateY(0);
+}
+#about {
+    width: 100%;
+    height: 50%;
+
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+}
+#about p{
+    width: 100%;
+    height: 100%;
+    font-size: 1.2vw;
+    color: #928f8f;
+    text-align: left;
+    
+}
+#scale{
+    width: 100%;
+    height: 7vw;
+    background-color: rgba(0, 0, 0, 1);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2vw 4vw;
+    
+}
+#scale a{
+    text-decoration:none;
+    color: white;
+    font-size: 2vw;
+    font-weight: 600;
+}
+
+#Linkedin:hover{
+    color: #0077b5;
+     
+
+
+}
+#Instagram:hover{
+    color: #e1306c;
+
+}
+#Quora:hover{
+    color: #aa0000;
+
+}
+#Reddit:hover{
+    color: #ff4500;
+
+}
+
+#skills{
+    width: 100%;
+    height: 20vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+#skills h1{
+    font-size: 1rem;
+    color: #000000;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1vw;
+}
+#bye{
+    width: 100%;
+    height: 10vw;
+    
+}

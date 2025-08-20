@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        #main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        #upper {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        #upper h4 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        #thin {
+            font-weight: 300;
+            display: inline;
+        }
+        
+        #upper h1 {
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        
+        #spanH, #spanI {
+            display: inline-block;
+        }
+        
+        #spanH {
+            transform: rotate(-10deg);
+            color: #ff6b6b;
+        }
+        
+        #spanI {
+            transform: rotate(5deg);
+            color: #4ecdc4;
+        }
+        
+        .image {
+            position: relative;
+            margin-bottom: 80px;
+        }
+        
+        #a {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        #imagetop {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        #imagetop h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        #about {
+            position: relative;
+            margin-top: 60px;
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .about-child {
+            opacity: 0;
+            transform: translateY(40px) scaleX(0.8);
+            transition: opacity 0.7s, transform 0.7s;
+            will-change: opacity, transform;
+            width: 30%;
+            min-width: 280px;
+            background: white;
+            padding: 30px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .about-child.visible {
+            opacity: 1;
+            transform: translateY(0) scaleX(1);
+        }
+        
+        /* Fade out sides using a gradient mask */
+        #about::before, #about::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 10%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        #about::before {
+            left: 0;
+            background: linear-gradient(to right, #f8f8f8 0%, transparent 100%);
+        }
+        
+        #about::after {
+            right: 0;
+            background: linear-gradient(to left, #f8f8f8 0%, transparent 100%);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            #upper h1 {
+                font-size: 48px;
+            }
+            
+            .about-child {
+                width: 100%;
+                margin: 15px 0;
+            }
+            
+            #about::before, #about::after {
+                width: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="upper">
+            <h4><span id="spanH">H</span><span id="spanI">i</span></h4>
+            <h4 id="thin">This is </h4>
+            <h1>SHAURYA</h1>
+        </div>
+
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1565603512104-80b7ebbbd7b9?q=80&w=1356&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" id="a">
+            <div id="imagetop">
+                <h1>Don't see my Photo</h1>
+            </div>
+        </div>
+
+        <div id="about">
+            <div class="about-child">
+                <h2>Web Development</h2>
+                <p>Creating responsive and interactive websites with modern technologies and frameworks.</p>
+            </div>
+            <div class="about-child">
+                <h2>UI/UX Design</h2>
+                <p>Designing user-friendly interfaces with a focus on experience and accessibility.</p>
+            </div>
+            <div class="about-child">
+                <h2>Content Creation</h2>
+                <p>Producing engaging content that connects with audiences and delivers value.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const aboutChildren = document.querySelectorAll('.about-child');
+            
+            // Function to check if element is in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+                    rect.bottom >= 0
+                );
+            }
+            
+            // Function to handle scroll event
+            function checkVisibility() {
+                aboutChildren.forEach(child => {
+                    if (isInViewport(child)) {
+                        child.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Initial check
+            checkVisibility();
+            
+            // Listen for scroll events
+            window.addEventListener('scroll', checkVisibility);
+        });
+    </script>
+</body>
+</html>

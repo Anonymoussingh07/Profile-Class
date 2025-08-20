@@ -1,0 +1,23 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+
+}
+html, body {
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    
+}
+#upper{
+    width: 100%;
+    height: 100%;
+
+}
+#m
+
+#spanH {
+    font-size: 22px;
+
+    font-weight: 600;
+}
